@@ -2,8 +2,8 @@ export default function Process() {
   const steps = [
     {
       number: "01",
-      title: "Architectural Visioning",
-      description: "Initial concept synthesis, client consultation, and tailored space planning.",
+      title: "Spatial Audit & Strategy",
+      description: "We analyze your layout, daylighting, and investment objectives to engineer a high-impact design roadmap.",
       icon: (
         <svg className="w-20 h-20 text-aura-dark/70 stroke-[1]" viewBox="0 0 64 64" fill="none" stroke="currentColor">
           <rect x="8" y="12" width="48" height="40" rx="2" strokeWidth="1.5" />
@@ -14,8 +14,8 @@ export default function Process() {
     },
     {
       number: "02",
-      title: "Material & Furniture Curation",
-      description: "Crafting bespoke palettes of organic textures, curated stones, and fine furniture.",
+      title: "Material Curation & Sourcing",
+      description: "Direct procurement of rare organic stone, custom millwork, and fine furnishings with zero timeline friction.",
       icon: (
         <svg className="w-20 h-20 text-aura-dark/70 stroke-[1]" viewBox="0 0 64 64" fill="none" stroke="currentColor">
           <path d="M12 48L24 16L36 48M17 36h14" strokeWidth="1.5" strokeLinecap="round" />
@@ -26,8 +26,8 @@ export default function Process() {
     },
     {
       number: "03",
-      title: "White-Glove Styling & Delivery",
-      description: "Flawless turn-key installation, spatial alignment, and final editorial touch.",
+      title: "White-Glove Turn-Key Delivery",
+      description: "Precise spatial installation, lighting calibration, and final architectural reveal. Delivered on schedule.",
       icon: (
         <svg className="w-20 h-20 text-aura-dark/70 stroke-[1]" viewBox="0 0 64 64" fill="none" stroke="currentColor">
           <path d="M10 44V20a4 4 0 014-4h36a4 4 0 014 4v24" strokeWidth="1.5" />
@@ -43,8 +43,11 @@ export default function Process() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section Header */}
         <div className="text-center mb-16 lg:mb-24">
+          <span className="text-[11px] uppercase tracking-widest font-sans font-semibold text-aura-brass block mb-2">
+            Seamless Execution
+          </span>
           <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-normal tracking-wide text-aura-dark">
-            The Process
+            Our Turn-Key Process
           </h2>
         </div>
 

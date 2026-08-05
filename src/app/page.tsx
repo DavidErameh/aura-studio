@@ -4,7 +4,8 @@ import Philosophy from "@/components/Philosophy";
 import ProjectsCarousel from "@/components/ProjectsCarousel";
 import Process from "@/components/Process";
 import JournalCarousel from "@/components/JournalCarousel";
-import NewsletterFooter from "@/components/NewsletterFooter";
+import ProposalFooter from "@/components/NewsletterFooter";
+import LeadCaptureModal from "@/components/LeadCaptureModal";
 
 export default function Home() {
   return (
@@ -15,7 +16,10 @@ export default function Home() {
       <ProjectsCarousel />
       <Process />
       <JournalCarousel />
-      <NewsletterFooter />
+      <ProposalFooter />
+
+      {/* Exit-Intent & Timed Lead Generation Modal */}
+      <LeadCaptureModal />
     </main>
   );
 }

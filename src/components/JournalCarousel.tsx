@@ -9,37 +9,32 @@ interface JournalArticle {
   title: string;
   excerpt: string;
   image: string;
-  readTime: string;
 }
 
 const articles: JournalArticle[] = [
   {
     id: "j1",
-    title: "The Subtle Harmony of Natural Light & Texture",
-    excerpt: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.",
+    title: "How Interior Styling Maximizes Property Appraisal",
+    excerpt: "Discover the 4 architectural design levers top estate developers use to increase valuation prior to market listing.",
     image: "/images/journal-1.jpg",
-    readTime: "4 min read",
   },
   {
     id: "j2",
-    title: "The First Aesthetics of Luxury Living Rooms",
-    excerpt: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.",
+    title: "The Art of Natural Light & Organic Stone Curation",
+    excerpt: "Why warm minimalist textures outperform traditional luxury decor in ultra-high-net-worth private residences.",
     image: "/images/journal-2.jpg",
-    readTime: "5 min read",
   },
   {
     id: "j3",
-    title: "The Evolution of Modern Minimalist Furniture",
-    excerpt: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.",
+    title: "Turn-Key Interior Execution: From Concept to Reveal",
+    excerpt: "Inside our white-glove process for executing complex residential styling projects on aggressive timelines.",
     image: "/images/journal-3.jpg",
-    readTime: "6 min read",
   },
   {
     id: "j4",
-    title: "Curating Tactile Materials in High-End Spaces",
-    excerpt: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
+    title: "Designing for Distinction in Modern Architecture",
+    excerpt: "Combining spatial geometry, tailored lighting, and bespoke furniture for timeless residential environments.",
     image: "/images/hero.jpg",
-    readTime: "3 min read",
   },
 ];
 
@@ -61,9 +56,14 @@ export default function JournalCarousel() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section Header */}
         <div className="flex items-center justify-between mb-12">
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-normal tracking-wide text-aura-dark">
-            Journal
-          </h2>
+          <div>
+            <span className="text-[11px] uppercase tracking-widest font-sans font-semibold text-aura-brass block mb-1">
+              Editorial Insights
+            </span>
+            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-normal tracking-wide text-aura-dark">
+              Journal & Insights
+            </h2>
+          </div>
 
           <div className="flex items-center space-x-4">
             <button
@@ -113,7 +113,7 @@ export default function JournalCarousel() {
 
               <div>
                 <span className="inline-block text-[11px] uppercase tracking-widest font-sans font-medium text-aura-dark hover:text-aura-brass underline underline-offset-4 decoration-aura-brass/50 transition-colors">
-                  Read more
+                  Read Insights
                 </span>
               </div>
             </article>
