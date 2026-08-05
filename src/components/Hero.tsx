@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 export default function Hero() {
-  const scrollToProposal = (e: React.MouseEvent) => {
+  const scrollToFooter = (e: React.MouseEvent) => {
     e.preventDefault();
     const footer = document.getElementById("footer");
     if (footer) {
@@ -42,13 +42,13 @@ export default function Hero() {
           We turn architectural vision into high-yield, turn-key living environments. Curated for private clients, luxury residences, and premier developers.
         </p>
 
-        {/* High-Converting CTA Button */}
+        {/* Liquid Glass CTA Button - Square with Rounded Corners */}
         <a
           href="#footer"
-          onClick={scrollToProposal}
-          className="inline-flex items-center space-x-3 bg-white/15 hover:bg-aura-brass text-white border border-white/40 hover:border-aura-brass px-8 py-3.5 text-xs tracking-[0.25em] uppercase font-sans font-medium transition-all duration-300 backdrop-blur-md shadow-xl group"
+          onClick={scrollToFooter}
+          className="inline-flex items-center space-x-3 rounded-2xl border border-white/25 bg-white/10 backdrop-blur-md hover:bg-black/40 text-white shadow-2xl px-8 py-3.5 text-xs tracking-[0.25em] uppercase font-sans font-medium transition-all duration-500 group"
         >
-          <span>Request a Custom Proposal</span>
+          <span>Talk to an agent</span>
           <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
         </a>
       </div>

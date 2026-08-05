@@ -71,7 +71,7 @@ export default function LeadCaptureModal() {
       return;
     }
 
-    console.log("[LEAD CAPTURED - 20s POPUP PROPOSAL REQUEST]", {
+    console.log("[LEAD CAPTURED - TALK TO AN AGENT]", {
       email,
       timestamp: new Date().toISOString(),
       source: "Timed 20s / Exit-Intent Modal",
@@ -107,14 +107,14 @@ export default function LeadCaptureModal() {
               <CheckCircle2 className="w-8 h-8 stroke-[1.5]" />
             </div>
             <h3 className="font-serif text-2xl sm:text-3xl font-normal text-aura-dark mb-3">
-              Proposal Request Received
+              Request Received
             </h3>
             <p className="font-sans text-xs sm:text-sm text-aura-charcoal/80 leading-relaxed max-w-sm mx-auto font-light mb-6">
-              Thank you. Your design sample package has been generated. Our principal stylist will review your request and reach out within 24 hours.
+              Thank you. Our principal interior agent will review your inquiry and reach out within 24 hours.
             </p>
             <button
               onClick={handleClose}
-              className="px-6 py-2.5 bg-aura-dark hover:bg-aura-brass text-white text-xs uppercase tracking-widest font-sans transition-colors"
+              className="px-6 py-2.5 rounded-xl bg-aura-dark hover:bg-aura-brass text-white text-xs uppercase tracking-widest font-sans transition-colors"
             >
               Return to Studio
             </button>
@@ -130,11 +130,11 @@ export default function LeadCaptureModal() {
             </div>
 
             <h3 className="font-serif text-2xl sm:text-3xl font-normal text-aura-dark mb-3 leading-snug">
-              See Design Samples & Get a Custom Proposal
+              Talk to an Interior Agent
             </h3>
 
             <p className="font-sans text-xs sm:text-sm text-aura-charcoal/80 leading-relaxed font-light mb-6">
-              Request a tailored design sample portfolio and custom scope estimate for your property—plus a limited-time consultation credit for new clients.
+              Connect directly with a principal stylist for a tailored spatial consultation, project scope estimate, and design portfolio review.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -156,9 +156,9 @@ export default function LeadCaptureModal() {
 
               <button
                 type="submit"
-                className="w-full bg-aura-dark hover:bg-aura-brass text-white py-3.5 px-6 text-xs uppercase tracking-widest font-sans font-medium flex items-center justify-center space-x-2 transition-colors group"
+                className="w-full rounded-2xl bg-aura-dark hover:bg-aura-brass text-white py-3.5 px-6 text-xs uppercase tracking-widest font-sans font-medium flex items-center justify-center space-x-2 transition-colors group shadow-lg"
               >
-                <span>Send Me the Proposal</span>
+                <span>Talk to an agent</span>
                 <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
               </button>
 

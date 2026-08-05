@@ -8,7 +8,7 @@ import VideoModal from "./VideoModal";
 export default function Philosophy() {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
 
-  const scrollToProposal = (e: React.MouseEvent) => {
+  const scrollToFooter = (e: React.MouseEvent) => {
     e.preventDefault();
     const footer = document.getElementById("footer");
     if (footer) {
@@ -39,10 +39,10 @@ export default function Philosophy() {
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
                 <a
                   href="#footer"
-                  onClick={scrollToProposal}
+                  onClick={scrollToFooter}
                   className="inline-flex items-center text-xs uppercase tracking-[0.25em] font-sans font-medium text-aura-dark hover:text-aura-brass border-b border-aura-dark/40 hover:border-aura-brass pb-1 transition-all group"
                 >
-                  REQUEST A PROPOSAL
+                  TALK TO AN AGENT
                   <span className="ml-2 transform group-hover:translate-x-1 transition-transform">
                     →
                   </span>

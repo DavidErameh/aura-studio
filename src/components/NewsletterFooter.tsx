@@ -16,10 +16,10 @@ export default function ProposalFooter() {
       return;
     }
 
-    console.log("[LEAD CAPTURED - FOOTER PROPOSAL REQUEST]", {
+    console.log("[LEAD CAPTURED - FOOTER TALK TO AN AGENT]", {
       email,
       timestamp: new Date().toISOString(),
-      source: "Footer Proposal Bar",
+      source: "Footer Agent Contact Bar",
     });
 
     setStatus("success");
@@ -38,19 +38,19 @@ export default function ProposalFooter() {
           {/* Proposal Callout */}
           <div className="text-center lg:text-left max-w-lg">
             <span className="text-[11px] uppercase tracking-widest font-sans font-semibold text-aura-brass block mb-2">
-              Free Consultation & Estimate
+              Bespoke Interior Consultation
             </span>
             <h3 className="font-serif text-2xl md:text-3xl font-light tracking-wide text-white/95 mb-2">
-              Get Design Samples & a Custom Proposal
+              Ready to Transform Your Residence?
             </h3>
             <p className="font-sans text-xs text-white/70 font-light leading-relaxed">
-              Request a bespoke spatial scope, timeline, and preliminary cost breakdown tailored for your residence.
+              Connect with a principal interior agent for a preliminary spatial scope, material consultation, and cost estimate.
             </p>
           </div>
 
           {/* Email Lead Input Form */}
           <div className="w-full lg:w-auto max-w-md">
-            <form onSubmit={handleSubmit} className="relative flex items-center">
+            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row items-center gap-3">
               <input
                 type="email"
                 value={email}
@@ -59,12 +59,12 @@ export default function ProposalFooter() {
                   if (status === "error") setStatus("idle");
                 }}
                 placeholder="Enter your work or personal email"
-                className="w-full bg-white/5 border border-white/20 rounded-none px-4 py-3.5 text-xs tracking-wider text-white placeholder:text-white/40 focus:outline-none focus:border-aura-brass transition-colors"
+                className="w-full bg-white/5 border border-white/20 rounded-2xl px-4 py-3.5 text-xs tracking-wider text-white placeholder:text-white/40 focus:outline-none focus:border-aura-brass transition-colors"
               />
               <button
                 type="submit"
-                aria-label="Request Proposal"
-                className="absolute right-0 top-0 bottom-0 px-6 bg-aura-brass hover:bg-aura-brass/80 text-white text-xs uppercase tracking-widest font-sans font-medium flex items-center justify-center space-x-2 transition-colors whitespace-nowrap"
+                aria-label="Talk to an Agent"
+                className="w-full sm:w-auto rounded-2xl border border-white/25 bg-white/10 backdrop-blur-md hover:bg-aura-brass text-white text-xs uppercase tracking-widest font-sans font-medium px-6 py-3.5 flex items-center justify-center space-x-2 transition-all duration-300 whitespace-nowrap shadow-xl group"
               >
                 {status === "success" ? (
                   <span className="flex items-center space-x-1">
@@ -72,9 +72,9 @@ export default function ProposalFooter() {
                     <span>Sent</span>
                   </span>
                 ) : (
-                  <span className="flex items-center space-x-1">
-                    <span>Request Proposal</span>
-                    <ArrowRight className="w-4 h-4" />
+                  <span className="flex items-center space-x-2">
+                    <span>Talk to an agent</span>
+                    <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                   </span>
                 )}
               </button>
@@ -84,7 +84,7 @@ export default function ProposalFooter() {
             )}
             {status === "success" && (
               <p className="text-[11px] text-emerald-400 mt-1.5">
-                Thank you! Your proposal request has been logged. Our stylist will respond within 24 hours.
+                Thank you! Your request has been logged. Our interior agent will reach out within 24 hours.
               </p>
             )}
           </div>
