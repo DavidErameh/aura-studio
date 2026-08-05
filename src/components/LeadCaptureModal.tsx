@@ -34,16 +34,16 @@ export default function LeadCaptureModal() {
       }
     };
 
-    // Mobile / Timed Fallback: Trigger after 8 seconds
+    // Smooth Automatic Popup: Trigger 20 seconds after full site load
     const timer = setTimeout(() => {
       triggerModal();
-    }, 8000);
+    }, 20000);
 
-    // Mobile Scroll Depth Fallback: Trigger at > 60% page scroll
+    // Mobile Scroll Depth Fallback: Trigger at > 70% page scroll
     const handleScroll = () => {
       const scrollDepth =
         (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
-      if (scrollDepth > 0.6) {
+      if (scrollDepth > 0.7) {
         triggerModal();
         window.removeEventListener("scroll", handleScroll);
       }
@@ -71,11 +71,10 @@ export default function LeadCaptureModal() {
       return;
     }
 
-    // Stubbed submit handler - log to console & display success state
-    console.log("[LEAD CAPTURED - POPUP PROPOSAL REQUEST]", {
+    console.log("[LEAD CAPTURED - 20s POPUP PROPOSAL REQUEST]", {
       email,
       timestamp: new Date().toISOString(),
-      source: "Exit-Intent/Timed Modal",
+      source: "Timed 20s / Exit-Intent Modal",
     });
 
     setStatus("success");
@@ -85,11 +84,11 @@ export default function LeadCaptureModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md transition-all duration-500 animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md transition-all duration-700 animate-fade-in"
       onClick={handleClose}
     >
       <div
-        className="relative w-full max-w-lg bg-aura-cream border border-aura-brass/30 p-8 sm:p-10 shadow-2xl rounded-sm text-aura-charcoal"
+        className="relative w-full max-w-lg bg-aura-cream border border-aura-brass/40 p-8 sm:p-10 shadow-2xl rounded-sm text-aura-charcoal transform transition-all duration-500 scale-100"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Dismiss Button */}

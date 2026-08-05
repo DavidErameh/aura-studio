@@ -28,29 +28,30 @@ export default function Header() {
   ];
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-luxury duration-500 ${
-        isScrolled
-          ? "bg-aura-taupe/90 backdrop-blur-md shadow-sm py-4 border-b border-aura-brass/10"
-          : "bg-transparent py-6"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between">
-        {/* Wordmark Logo */}
+    <header className="fixed top-4 sm:top-6 left-0 right-0 z-50 flex justify-center px-4">
+      {/* Floating Detached Liquid Glass Navbar */}
+      <div
+        className={`w-full max-w-5xl rounded-full border border-white/25 px-6 sm:px-8 py-3.5 flex items-center justify-between transition-all duration-500 shadow-2xl ${
+          isScrolled
+            ? "bg-black/40 backdrop-blur-xl border-white/30 py-3"
+            : "bg-white/10 backdrop-blur-md border-white/20"
+        }`}
+      >
+        {/* Wordmark Logo - White Text */}
         <a
           href="#hero"
-          className="font-serif text-xl md:text-2xl tracking-[0.18em] font-normal uppercase text-aura-dark hover:opacity-80 transition-opacity"
+          className="font-serif text-lg sm:text-xl tracking-[0.2em] font-normal uppercase text-white hover:text-aura-brass transition-colors"
         >
           AURA STUDIO
         </a>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center space-x-10">
+        {/* Desktop Navigation - White Text */}
+        <nav className="hidden md:flex items-center space-x-8">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="text-xs uppercase tracking-widest font-sans font-medium text-aura-charcoal/80 hover:text-aura-dark transition-colors relative group py-1"
+              className="text-[11px] uppercase tracking-[0.2em] font-sans font-medium text-white/90 hover:text-white transition-colors relative group py-1"
             >
               {link.name}
               <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-aura-brass transition-all duration-300 group-hover:w-full" />
@@ -58,20 +59,20 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* Mobile Hamburger Button */}
+        {/* Mobile Hamburger Button - White Text */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle Navigation Menu"
-          className="md:hidden text-aura-dark p-2 hover:opacity-75 transition-opacity"
+          className="md:hidden text-white p-1 hover:text-aura-brass transition-colors"
         >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Menu Liquid Glass Drawer */}
       <div
-        className={`md:hidden fixed inset-x-0 top-[60px] bg-aura-cream/95 backdrop-blur-lg border-b border-aura-brass/20 transition-all duration-300 overflow-hidden ${
-          mobileMenuOpen ? "max-h-96 opacity-100 py-6" : "max-h-0 opacity-0 py-0"
+        className={`md:hidden fixed inset-x-6 top-20 bg-black/60 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl transition-all duration-300 overflow-hidden ${
+          mobileMenuOpen ? "max-h-80 opacity-100 py-6" : "max-h-0 opacity-0 py-0"
         }`}
       >
         <div className="flex flex-col items-center space-y-5 px-6">
@@ -80,7 +81,7 @@ export default function Header() {
               key={link.name}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="text-sm uppercase tracking-widest font-sans font-medium text-aura-dark hover:text-aura-brass transition-colors"
+              className="text-xs uppercase tracking-widest font-sans font-medium text-white hover:text-aura-brass transition-colors"
             >
               {link.name}
             </a>
