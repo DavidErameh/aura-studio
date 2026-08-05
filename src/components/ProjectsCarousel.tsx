@@ -59,7 +59,7 @@ export default function ProjectsCarousel() {
   return (
     <section id="projects" className="py-24 bg-aura-cream text-aura-charcoal">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        {/* Section Header with Arrows */}
+        {/* Section Header */}
         <div className="flex items-center justify-between mb-12">
           <div>
             <span className="text-[11px] uppercase tracking-widest font-sans font-semibold text-aura-brass block mb-1">
@@ -70,7 +70,8 @@ export default function ProjectsCarousel() {
             </h2>
           </div>
 
-          <div className="flex items-center space-x-4">
+          {/* Carousel Arrows (Visible on Tablet & Desktop) */}
+          <div className="hidden sm:flex items-center space-x-4">
             <button
               onClick={() => scroll("left")}
               aria-label="Previous Projects"
@@ -88,32 +89,32 @@ export default function ProjectsCarousel() {
           </div>
         </div>
 
-        {/* Horizontal Carousel List */}
+        {/* Projects Layout: Stacked vertically on Mobile (<sm), Horizontal Carousel on Desktop (>=sm) */}
         <div
           ref={scrollContainerRef}
-          className="flex space-x-6 lg:space-x-8 overflow-x-auto no-scrollbar scroll-smooth pb-4"
+          className="grid grid-cols-1 gap-10 sm:flex sm:space-x-6 lg:space-x-8 sm:overflow-x-auto no-scrollbar sm:scroll-smooth pb-4"
         >
           {projects.map((project) => (
             <div
               key={project.id}
-              className="flex-none w-[82vw] sm:w-[360px] md:w-[420px] group cursor-pointer"
+              className="w-full sm:w-[360px] md:w-[420px] sm:flex-none group cursor-pointer"
             >
-              <div className="relative aspect-[4/5] rounded-sm overflow-hidden mb-4 bg-aura-taupe">
+              <div className="relative aspect-[4/5] rounded-sm overflow-hidden mb-4 bg-aura-taupe shadow-sm">
                 <Image
                   src={project.image}
                   alt={project.title}
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  sizes="(max-width: 768px) 82vw, 420px"
+                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 360px, 420px"
                 />
               </div>
-              <h3 className="font-serif text-xl font-normal text-aura-dark group-hover:text-aura-brass transition-colors mb-1">
+              <h3 className="font-serif text-xl sm:text-2xl font-normal text-aura-dark group-hover:text-aura-brass transition-colors mb-1">
                 {project.title}
               </h3>
               <p className="font-sans text-xs tracking-widest text-aura-brass uppercase font-medium mb-1">
                 {project.category}
               </p>
-              <p className="font-sans text-xs text-aura-charcoal/70 font-light">
+              <p className="font-sans text-xs text-aura-charcoal/70 font-light leading-relaxed">
                 {project.highlight}
               </p>
             </div>
