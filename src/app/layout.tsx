@@ -1,16 +1,31 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { BusinessNameProvider } from "@/components/BusinessNameProvider";
+import { SITE_URL } from "@/lib/siteConfig";
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-jakarta",
+});
 
 export const metadata: Metadata = {
-  title: "AURA STUDIO — Luxury Interior Styling Studio",
-  description: "Aura Studio is a high-end interior styling studio specializing in bespoke residential, architectural, and commercial interior design.",
-  keywords: ["Interior Design", "Luxury Interiors", "Aura Studio", "Interior Stylist", "Architecture", "High-End Homes"],
+  metadataBase: new URL(SITE_URL),
+  title: "Your Business Name | Interior Design & Space Styling",
+  description:
+    "Practical interior design, decoration, space planning, and full furnishing for homes, apartments, offices, and shops. Chat with us on WhatsApp to get started.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "AURA STUDIO — Luxury Interior Styling Studio",
-    description: "Bespoke residential & architectural interior styling studio.",
-    url: "https://aurastudio.design",
-    siteName: "Aura Studio",
-    locale: "en_US",
+    title: "Your Business Name | Interior Design & Space Styling",
+    description:
+      "Turning your ideas into comfortable, well-arranged homes and workspaces.",
+    url: SITE_URL,
+    siteName: "Your Business Name",
+    locale: "en_NG",
     type: "website",
   },
 };
@@ -21,9 +36,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className="bg-aura-taupe text-aura-charcoal antialiased selection:bg-aura-brass selection:text-white">
-        {children}
+    <html lang="en" className={`${plusJakartaSans.variable} scroll-smooth`}>
+      <body className="font-sans bg-aura-taupe text-aura-charcoal antialiased selection:bg-aura-brass selection:text-white">
+        <BusinessNameProvider>{children}</BusinessNameProvider>
       </body>
     </html>
   );

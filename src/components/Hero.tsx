@@ -1,62 +1,71 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
+import { useBusinessName } from "./BusinessNameProvider";
+import { DESIGNER_PHONE_HREF, getDesignerWhatsAppUrl } from "@/lib/siteConfig";
 
 export default function Hero() {
-  const scrollToFooter = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const footer = document.getElementById("footer");
-    if (footer) {
-      footer.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const businessName = useBusinessName();
+  const whatsappUrl = getDesignerWhatsAppUrl(
+    `Hello ${businessName}, I saw your website and I'd like to talk about an interior design project.`
+  );
 
   return (
-    <section id="hero" className="relative w-full h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
-      {/* Background Hero Image with Reduced Brightness */}
+    <section
+      id="hero"
+      className="relative w-full min-h-[540px] sm:min-h-[620px] flex items-center justify-center overflow-hidden pt-24 pb-16 px-4 sm:px-6"
+    >
+      {/* Background Hero Image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/hero.jpg"
-          alt="Aura Studio Luxury Interior Design Living Room"
-          fill
+          src="/images/hero.webp"
+          alt="Warm, well-arranged Nigerian living room with neutral seating and natural daylight"
+          width={1280}
+          height={720}
           priority
-          className="object-cover object-center scale-105 brightness-[0.68] filter"
+          className="w-full h-full object-cover object-center brightness-[0.62]"
           sizes="100vw"
         />
-        {/* Luxury Vignette & Darkening Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/75" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/70" />
       </div>
 
-      {/* Hero Content Overlay */}
-      <div className="relative z-10 text-center text-white px-6 max-w-4xl mx-auto flex flex-col items-center">
-        <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl tracking-[0.25em] font-normal uppercase mb-4 drop-shadow-lg">
-          AURA STUDIO
+      {/* Hero Content */}
+      <div className="relative z-10 text-center text-white max-w-2xl mx-auto flex flex-col items-center">
+        <p
+          data-biz
+          className="text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold text-aura-brass mb-3"
+        >
+          {businessName}
+        </p>
+
+        <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-tight mb-4">
+          Turning your ideas into a comfortable, beautiful home.
         </h1>
 
-        <p className="font-sans text-xs md:text-sm tracking-[0.3em] font-semibold uppercase text-aura-brass mb-6 drop-shadow">
-          INTERIOR STYLING & ARCHITECTURAL CURATION
+        <p className="text-sm sm:text-base text-white/90 max-w-xl leading-relaxed mb-8">
+          Practical interior design, styling, and full furnishing for homes, apartments, and offices — planned around your budget and delivered on time.
         </p>
 
-        <p className="font-sans text-sm md:text-base font-light tracking-wide text-white/95 max-w-2xl leading-relaxed mb-8 drop-shadow">
-          We turn architectural vision into high-yield, turn-key living environments. Curated for private clients, luxury residences, and premier developers.
-        </p>
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 rounded-xl bg-[#1E6B47] hover:bg-[#175438] text-white text-sm font-semibold transition-colors shadow-lg"
+          >
+            <MessageCircle className="w-4 h-4 shrink-0" />
+            <span>Chat on WhatsApp</span>
+          </a>
 
-        {/* Liquid Glass CTA Button - Square with Rounded Corners */}
-        <a
-          href="#footer"
-          onClick={scrollToFooter}
-          className="inline-flex items-center space-x-3 rounded-2xl border border-white/25 bg-white/10 backdrop-blur-md hover:bg-black/40 text-white shadow-2xl px-8 py-3.5 text-xs tracking-[0.25em] uppercase font-sans font-medium transition-all duration-500 group"
-        >
-          <span>Talk to an agent</span>
-          <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-        </a>
-      </div>
-
-      {/* Subtle Bottom Scroll Cue */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center opacity-75 hover:opacity-100 transition-opacity">
-        <span className="text-[10px] uppercase tracking-widest text-white/80 mb-2">Scroll</span>
-        <div className="w-[1px] h-8 bg-gradient-to-b from-white to-transparent animate-pulse" />
+          <a
+            href={DESIGNER_PHONE_HREF}
+            className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 rounded-xl border border-white/35 bg-white/15 hover:bg-white/25 text-white text-sm font-semibold transition-colors"
+          >
+            <Phone className="w-4 h-4 shrink-0" />
+            <span>Call us</span>
+          </a>
+        </div>
       </div>
     </section>
   );

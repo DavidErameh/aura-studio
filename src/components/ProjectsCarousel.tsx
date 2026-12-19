@@ -1,123 +1,117 @@
-"use client";
-
-import { useRef } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 
 interface ProjectItem {
   id: string;
   title: string;
-  category: string;
-  highlight: string;
+  spaceType: string;
+  sizeSqm: string;
+  summary: string;
   image: string;
+  alt: string;
 }
 
 const projects: ProjectItem[] = [
   {
-    id: "p1",
-    title: "The Bel Air Estate",
-    category: "Private Residence • 8,500 sq ft",
-    highlight: "+35% appraisal value post-renovation",
-    image: "/images/project-1.jpg",
+    id: "living-room",
+    title: "Warm Family Living Room",
+    spaceType: "Living Room",
+    sizeSqm: "38 sqm",
+    summary:
+      "Comfortable curved seating, custom curtains, and soft layered lighting for everyday family living.",
+    image: "/images/project-living.webp",
+    alt: "Warm Nigerian family living room with neutral sofa, wood coffee table, and natural light",
   },
   {
-    id: "p2",
-    title: "Tribeca Architectural Penthouse",
-    category: "Turn-Key Styling",
-    highlight: "Bespoke millwork & organic stone curation",
-    image: "/images/project-2.jpg",
+    id: "bedroom",
+    title: "Calm Master Bedroom",
+    spaceType: "Bedroom",
+    sizeSqm: "26 sqm",
+    summary:
+      "Built-in wardrobe storage, breathable linen bedding, and warm bedside lighting for proper rest.",
+    image: "/images/project-bedroom.webp",
+    alt: "Calm master bedroom with warm neutral walls, timber bed frame, and soft curtains",
   },
   {
-    id: "p3",
-    title: "The Solarium Terrace",
-    category: "Luxury Hospitality & Private Living",
-    highlight: "Indoor-outdoor spatial optimization",
-    image: "/images/project-3.jpg",
+    id: "kitchen",
+    title: "Modern Family Kitchen",
+    spaceType: "Kitchen",
+    sizeSqm: "22 sqm",
+    summary:
+      "Durable cabinetry, easy-to-clean countertops, and smart pantry storage built for daily cooking.",
+    image: "/images/project-kitchen.webp",
+    alt: "Modern Nigerian home kitchen with warm wood cabinets, island counter, and pendant lighting",
   },
   {
-    id: "p4",
-    title: "Mayfair Townhouse",
-    category: "Historic Estate Restoration",
-    highlight: "Timeless luxury with modern spatial flow",
-    image: "/images/hero.jpg",
+    id: "office",
+    title: "Executive Home Office",
+    spaceType: "Office",
+    sizeSqm: "18 sqm",
+    summary:
+      "Quiet workspace with custom shelving, tidy cable routing, and natural light for focused work.",
+    image: "/images/project-office.webp",
+    alt: "Home office workspace with solid wood desk, ergonomic chair, and built-in bookshelves",
+  },
+  {
+    id: "shop-fitout",
+    title: "Boutique Shop Fit-Out",
+    spaceType: "Shop Fit-out",
+    sizeSqm: "65 sqm",
+    summary:
+      "Welcoming reception counter, clear product display shelving, and warm lighting that invites customers in.",
+    image: "/images/project-shop.webp",
+    alt: "Modern boutique retail shop interior with wooden display shelves and warm reception counter",
   },
 ];
 
 export default function ProjectsCarousel() {
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-
-  const scroll = (direction: "left" | "right") => {
-    if (scrollContainerRef.current) {
-      const scrollAmount = direction === "left" ? -420 : 420;
-      scrollContainerRef.current.scrollBy({
-        left: scrollAmount,
-        behavior: "smooth",
-      });
-    }
-  };
-
   return (
-    <section id="projects" className="py-24 bg-aura-cream text-aura-charcoal">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        {/* Section Header */}
-        <div className="flex items-center justify-between mb-12">
-          <div>
-            <span className="text-[11px] uppercase tracking-widest font-sans font-semibold text-aura-brass block mb-1">
-              Curated Portfolio
-            </span>
-            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-normal tracking-wide text-aura-dark">
-              Selected Projects
-            </h2>
-          </div>
-
-          {/* Carousel Arrows (Visible on Tablet & Desktop) */}
-          <div className="hidden sm:flex items-center space-x-4">
-            <button
-              onClick={() => scroll("left")}
-              aria-label="Previous Projects"
-              className="p-2 text-aura-charcoal/60 hover:text-aura-dark transition-colors"
-            >
-              <ArrowLeft className="w-5 h-5 stroke-[1.5]" />
-            </button>
-            <button
-              onClick={() => scroll("right")}
-              aria-label="Next Projects"
-              className="p-2 text-aura-charcoal/60 hover:text-aura-dark transition-colors"
-            >
-              <ArrowRight className="w-5 h-5 stroke-[1.5]" />
-            </button>
-          </div>
+    <section id="projects" className="py-16 sm:py-20 bg-aura-cream text-aura-charcoal px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-10">
+          <p className="text-xs uppercase tracking-widest font-semibold text-aura-muted mb-2">
+            Portfolio Preview
+          </p>
+          <h2 className="text-2xl sm:text-4xl font-semibold text-aura-dark">
+            Selected Projects
+          </h2>
         </div>
 
-        {/* Projects Layout: Stacked vertically on Mobile (<sm), Horizontal Carousel on Desktop (>=sm) */}
-        <div
-          ref={scrollContainerRef}
-          className="grid grid-cols-1 gap-10 sm:flex sm:space-x-6 lg:space-x-8 sm:overflow-x-auto no-scrollbar sm:scroll-smooth pb-4"
-        >
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {projects.map((project) => (
-            <div
+            <article
               key={project.id}
-              className="w-full sm:w-[360px] md:w-[420px] sm:flex-none group cursor-pointer"
+              className="bg-white rounded-xl overflow-hidden border border-aura-dark/10 shadow-sm flex flex-col"
             >
-              <div className="relative aspect-[4/5] rounded-sm overflow-hidden mb-4 bg-aura-taupe shadow-sm">
+              <div className="relative w-full aspect-[4/3] bg-aura-taupe">
                 <Image
                   src={project.image}
-                  alt={project.title}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 360px, 420px"
+                  alt={project.alt}
+                  width={800}
+                  height={600}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-aura-dark/85 text-white text-[11px] font-medium tracking-wide">
+                  Sample project
+                </span>
               </div>
-              <h3 className="font-serif text-xl sm:text-2xl font-normal text-aura-dark group-hover:text-aura-brass transition-colors mb-1">
-                {project.title}
-              </h3>
-              <p className="font-sans text-xs tracking-widest text-aura-brass uppercase font-medium mb-1">
-                {project.category}
-              </p>
-              <p className="font-sans text-xs text-aura-charcoal/70 font-light leading-relaxed">
-                {project.highlight}
-              </p>
-            </div>
+
+              <div className="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between text-xs font-medium text-aura-muted mb-1.5">
+                    <span>{project.spaceType}</span>
+                    <span>{project.sizeSqm}</span>
+                  </div>
+                  <h3 className="text-lg font-semibold text-aura-dark mb-2">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm text-aura-charcoal/80 leading-relaxed">
+                    {project.summary}
+                  </p>
+                </div>
+              </div>
+            </article>
           ))}
         </div>
       </div>
